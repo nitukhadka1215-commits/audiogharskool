@@ -205,6 +205,18 @@ h3,
   transform: translateY(-2px);
 }
 
+.btn--outline {
+  background-color: var(--white);
+  color: var(--orange);
+  border: 2px solid var(--orange);
+}
+
+.btn--outline:hover {
+  background-color: var(--orange);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
 .btn--whatsapp {
   background-color: var(--wa-green);
   color: var(--white);
@@ -996,8 +1008,18 @@ h3,
   border-bottom: 1px solid var(--line);
 }
 
+.fee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 480px));
+  justify-content: center;
+  align-items: stretch;
+  gap: 32px;
+}
+
 .fee-card {
+  width: 100%;
   max-width: 480px;
+  height: 100%;
   margin: 0 auto;
   background-color: var(--white);
   border: 1px solid var(--line);
@@ -1005,6 +1027,8 @@ h3,
   box-shadow: var(--shadow-card);
   padding: 48px 40px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
 }
 
 .fee-price {
@@ -1047,8 +1071,29 @@ h3,
   flex-shrink: 0;
 }
 
+.fee-play {
+  color: var(--orange);
+  font-size: 13px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.fee-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink);
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.fee-link:hover {
+  color: var(--orange);
+  transform: translateX(4px);
+}
+
 .fee-btn {
   width: 100%;
+  margin-top: auto;
 }
 
 /* ==========================================================================
@@ -1781,6 +1826,10 @@ h3,
 
   .bonus-card {
     padding: 40px 24px;
+  }
+
+  .fee-grid {
+    grid-template-columns: 1fr;
   }
 
   .fee-card {
