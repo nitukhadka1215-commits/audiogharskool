@@ -77,6 +77,17 @@
 
   /* 5. Scroll Fade-Up Reveal (IntersectionObserver) */
   const revealEls = document.querySelectorAll('.reveal');
+  function revealVisibleNow() {
+    const viewBottom = window.innerHeight || document.documentElement.clientHeight;
+    revealEls.forEach((el) => {
+      if (el.classList.contains('is-visible')) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= viewBottom - 20) {
+        el.classList.add('is-visible');
+      }
+    });
+  }
+
   if (prefersReducedMotion || !('IntersectionObserver' in window)) {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   } else {
@@ -89,9 +100,11 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.05, rootMargin: '0px 0px -20px 0px' }
     );
     revealEls.forEach((el) => revealObserver.observe(el));
+    revealVisibleNow();
+    window.addEventListener('scroll', revealVisibleNow, { passive: true });
   }
 
   /* 6. Stats Number Count-Up */
